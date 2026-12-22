@@ -287,10 +287,22 @@ dialog::backdrop{background:rgba(2,4,9,.92)}
 .pm-body .btn-ghost{margin-top:.6rem}
 .gal{columns:2 240px;column-gap:.75rem;margin-top:1.4rem}
 .gal:empty{display:none}
-.gal a{display:block;margin-bottom:.75rem;border:1px solid var(--line);overflow:hidden;transition:border-color .25s ease}
+.gal a{display:block;margin-bottom:.75rem;border:1px solid var(--line);overflow:hidden;transition:border-color .25s ease;cursor:zoom-in}
 .gal a:hover{border-color:var(--line-2)}
 .gal img{width:100%;display:block;transition:transform .4s ease}
 .gal a:hover img{transform:scale(1.03)}
+/* lightbox */
+dialog#lb{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;background:rgba(2,4,9,.96);border:0}
+dialog#lb::backdrop{background:rgba(2,4,9,.9)}
+.lb-in{position:relative;width:100%;height:100%;overflow:hidden}
+.lb-x{position:absolute;top:.85rem;right:.85rem;z-index:4;background:rgba(6,10,19,.9)}
+.lb-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;cursor:grab;touch-action:none}
+.lb-stage.drag{cursor:grabbing}
+.lb-stage img{max-width:92vw;max-height:82vh;width:auto;height:auto;user-select:none;-webkit-user-drag:none;transform-origin:center center;will-change:transform;filter:drop-shadow(0 0 40px rgba(34,230,255,.16))}
+.lb-ctl{position:absolute;left:50%;bottom:1.1rem;transform:translateX(-50%);display:flex;gap:.5rem;z-index:4}
+.lb-ctl button{padding:.6rem 1rem;border:1px solid var(--line);background:rgba(6,10,19,.9);color:var(--mut-2);font:500 .66rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.lb-ctl button:hover{color:var(--cy);border-color:var(--line-2)}
+.lb-hint{position:absolute;left:50%;top:.9rem;transform:translateX(-50%);z-index:4;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);pointer-events:none}
 body.lock{overflow:hidden}
 .noimg{position:relative;background-image:
   repeating-linear-gradient(45deg,rgba(34,230,255,.055) 0 1px,transparent 1px 9px),
@@ -691,6 +703,19 @@ html.js .stagger>.rv:nth-child(5){transition-delay:.28s}
   </div>
 </dialog>
 
+<dialog id="lb" aria-label="Photo viewer">
+  <div class="lb-in">
+    <span class="lb-hint">Scroll or pinch to zoom &middot; drag to pan</span>
+    <button class="pm-x lb-x" id="lb-x" type="button" aria-label="Close photo">&times;</button>
+    <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="Project photo"></div>
+    <div class="lb-ctl">
+      <button id="lb-out" type="button" aria-label="Zoom out">&minus;</button>
+      <button id="lb-reset" type="button">Reset</button>
+      <button id="lb-in" type="button" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+</dialog>
+
 <script>
 document.documentElement.classList.add('js');
 
@@ -901,12 +926,45 @@ async function openProject(c){
   pm.showModal();document.body.classList.add('lock');
   const list=await photos(c.dataset.folder);
   if(t!==tok||!pm.open)return;
-  $('pm-g').innerHTML=list.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${title} photo ${i+1}" loading="lazy" decoding="async"></a>`).join('');
+  $('pm-g').innerHTML=list.map((u,i)=>`<a href="${u}" data-lb="${u}" rel="noopener"><img src="${u}" alt="${title} photo ${i+1}" loading="lazy" decoding="async"></a>`).join('');
 }
 document.querySelectorAll('.xp').forEach(c=>{c.addEventListener('click',()=>openProject(c));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(c)}})});
 $('pm-x').onclick=()=>pm.close();
 pm.addEventListener('click',e=>{if(e.target===pm)pm.close()});
 pm.addEventListener('close',()=>{$('pm-v').innerHTML='';document.body.classList.remove('lock')});
+
+/* Photo lightbox: zoom, pan, pinch inside the page */
+(()=>{
+  const lb=$('lb'),img=$('lb-img'),stage=$('lb-stage');
+  let s=1,x=0,y=0,pts=new Map(),drag=false,px=0,py=0,pinch=0,base=1;
+  const apply=()=>{img.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+  const reset=()=>{s=1;x=0;y=0;pts.clear();pinch=0;stage.classList.remove('drag');apply()};
+  const clamp=()=>{if(s<=1){s=1;x=0;y=0}}
+  const zoom=(f,cx,cy)=>{
+    const ns=Math.min(8,Math.max(1,s*f));
+    if(cx!=null){x=cx-(cx-x)*(ns/s);y=cy-(cy-y)*(ns/s)}
+    s=ns;clamp();apply();
+  };
+  function openLb(u){img.src=u;reset();lb.showModal();document.body.classList.add('lock')}
+  $('pm-g').addEventListener('click',e=>{const a=e.target.closest('a[data-lb]');if(!a)return;e.preventDefault();openLb(a.dataset.lb)});
+  $('lb-x').onclick=()=>lb.close();
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target===stage)lb.close()});
+  lb.addEventListener('close',()=>{reset();img.removeAttribute('src');if(!pm.open)document.body.classList.remove('lock')});
+  $('lb-in').onclick=()=>zoom(1.35);
+  $('lb-out').onclick=()=>zoom(1/1.35);
+  $('lb-reset').onclick=reset;
+  stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)},{passive:false});
+  stage.addEventListener('dblclick',()=>{if(s>1)reset();else zoom(2.5)});
+  stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){const [a,b]=[...pts.values()];base=s;pinch=Math.hypot(a.x-b.x,a.y-b.y);drag=false}
+    else if(pts.size===1&&s>1){drag=true;px=e.clientX;py=e.clientY;stage.classList.add('drag')}});
+  stage.addEventListener('pointermove',e=>{
+    if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2&&pinch){const [a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);zoom((base*d/pinch)/s)}
+    else if(drag){x+=e.clientX-px;y+=e.clientY-py;px=e.clientX;py=e.clientY;apply()}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size){drag=false;stage.classList.remove('drag')}};
+  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+})();
 
 /* HUD chrome: scroll progress, active nav link, reveal-on-scroll */
 (()=>{
