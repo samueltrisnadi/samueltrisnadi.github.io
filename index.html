@@ -252,6 +252,7 @@ ul.log li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height
 .foot-k{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mg);margin-bottom:1rem}
 .foot-h{font-size:clamp(1.9rem,5.4vw,3.2rem);text-transform:uppercase;line-height:1;letter-spacing:-.005em;
   color:#f2f9ff;text-shadow:0 0 40px rgba(34,230,255,.18)}
+.foot-p{margin-top:1.1rem;font-size:.82rem;line-height:1.7;max-width:52ch}
 .foot-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.9rem}
 .foot-links a{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;padding:.55rem .9rem;
   border:1px solid var(--line);font:500 .66rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
@@ -276,7 +277,7 @@ dialog::backdrop{background:rgba(2,4,9,.92)}
 .pm-hd .pm-tag{font:500 .6rem/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--cy);
   display:flex;align-items:center;gap:.5rem}
 .pm-hd .pm-tag::before{content:"";width:6px;height:6px;background:var(--mg);box-shadow:0 0 10px var(--mg)}
-.pm-x{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);color:var(--mut);
+.pm-x{margin-left:auto;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);color:var(--mut);
   font-size:1.25rem;line-height:1;transition:color .2s ease,border-color .2s ease,background .2s ease}
 .pm-x:hover{color:#fff;border-color:var(--mg);background:rgba(255,45,120,.12)}
 .pm-body{padding:1.5rem 1.6rem 2rem}
@@ -359,14 +360,13 @@ html.js .stagger>.rv:nth-child(5){transition-delay:.28s}
 <header id="top" class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker"><span class="dot" aria-hidden="true"></span><span>System online</span><span class="ks">/</span><span class="k-ok">Open to internships &amp; collaborations</span></p>
       <h1 class="hero-title">Samuel<br><span class="l2">Trisnadi</span></h1>
       <p class="hero-role">Mechanical Engineer <span class="amp">&amp;</span> Hardware Systems Developer</p>
       <p class="hero-desc">Mechanical engineering student with strong electrical fundamentals and hands-on programming experience, built through years of robotics, repair and fabrication projects.</p>
       <dl class="specs">
         <div><dt>Location</dt><dd>Los Angeles, CA</dd></div>
         <div><dt>Discipline</dt><dd>Mechanical Eng.</dd></div>
-        <div><dt>Status</dt><dd>Looking for an internship</dd></div>
+        <div><dt>Status</dt><dd>Looking for an internship &middot; open to collaborations</dd></div>
       </dl>
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary">View projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -662,7 +662,8 @@ html.js .stagger>.rv:nth-child(5){transition-delay:.28s}
 <footer class="footer">
   <div class="wrap">
     <p class="foot-k">// End of file</p>
-    <h2 class="foot-h">Let's build<br>something.</h2>
+    <h2 class="foot-h">What should<br>we build next?</h2>
+    <p class="mut foot-p">Send a problem, a strange hardware idea, or an internship offer.</p>
     <div class="foot-links">
       <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=samueltrisnadi@gmail.com" target="_blank" rel="noopener">Email</a>
       <a href="tel:+16262543526">(626) 254-3526</a>
@@ -679,7 +680,6 @@ html.js .stagger>.rv:nth-child(5){transition-delay:.28s}
 <dialog id="pm" aria-labelledby="pm-t">
   <div class="pm-in">
     <div class="pm-hd">
-      <span class="pm-tag">Project file</span>
       <button class="pm-x" id="pm-x" type="button" aria-label="Close project details">&times;</button>
     </div>
     <div class="pm-body">
