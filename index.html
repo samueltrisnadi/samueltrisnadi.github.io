@@ -217,9 +217,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .xp{padding:1.25rem;display:flex;flex-direction:column;gap:.9rem;cursor:pointer;
   transition:transform .28s ease,border-color .28s ease,filter .28s ease}
 .xp:hover,.xp:focus-visible{transform:translateY(-6px);border-color:var(--line-2);filter:drop-shadow(0 16px 30px rgba(34,230,255,.14))}
-.logo-strip{height:100px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
+.logo-strip{height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
   border:1px solid var(--line);background:linear-gradient(135deg,rgba(34,230,255,.07),rgba(255,45,120,.05))}
-.logo-strip img{max-height:100%;width:100%;height:100%;object-fit:contain;padding:.5rem;filter:grayscale(.25) contrast(1.03)}
+.logo-strip img{max-height:100%;width:100%;height:100%;object-fit:cover;object-position:center;padding:.5rem 0;filter:grayscale(.25) contrast(1.03)}
+.logo-strip img.contain{object-fit:contain}
 .xp h3{font-size:1.02rem;margin-top:.5rem;color:#eaf5ff;transition:color .2s ease}
 .xp:hover h3{color:var(--cy)}
 .xp p{font-size:.78rem;line-height:1.7;color:var(--mut-2);margin-top:.4rem}
@@ -589,12 +590,11 @@ html.js .stagger>.rv:nth-child(5){transition-delay:.28s}
       <article class="card xp panel rv" tabindex="0" role="button" aria-haspopup="dialog" data-folder="photos/titanium" data-yt="aOex7jNDIag XGneU7RDIpc tL2GAVqMSlI" data-long="High school FIRST Robotics Competition club. Vice President: managed design and build teams and authored 100+ pages of technical documentation. Mechanical Captain: led prototyping, manufacturing, assembly, FDM 3D printing, and electrical system diagnostics. Strategy Captain: collaborated with partner teams to create a game plan.">
         <div>
           <div class="logo-strip" data-l="Logo pending">
-            <img src="photos/titanium/logo.webp" alt="Titanium Robotics logo" onerror="bad(this)">
+            <img class="contain" src="photos/titanium/logo.webp" alt="Titanium Robotics logo" onerror="bad(this)">
           </div>
           <span class="yr">2020 – 2024</span>
           <h3>Titanium Robotics (FIRST Robotics Competition)</h3>
           <p class="mut">High school club &middot; Vice President, Mechanical Captain, Strategy Captain</p>
-          <ul class="log"><li>VP: Managed design and build teams; authored 100+ pages of technical documentation.</li><li>Mechanical Captain: Led prototyping, manufacturing, assembly, FDM 3D printing, and electrical system diagnostics.</li><li>Strategy Captain: Collaborated with partner teams to create a game plan.</li></ul>
         </div>
       </article>
     </div>
