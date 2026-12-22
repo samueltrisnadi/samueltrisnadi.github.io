@@ -120,6 +120,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .hero-title{font-size:clamp(2.7rem,8vw,5.4rem);line-height:.94;letter-spacing:-.01em;text-transform:uppercase;font-weight:700;
   color:#f2f9ff;text-shadow:0 0 48px rgba(34,230,255,.22);margin-bottom:1.2rem}
 .hero-title .l2{display:inline-block}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero-title .l2{background:linear-gradient(96deg,#eaf8ff 0%,#bfe9ff 45%,#ffcfe0 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+}
 .hero-role{font:500 clamp(.95rem,1.9vw,1.15rem)/1.5 var(--disp);color:#cfe0f2;letter-spacing:.03em;max-width:34ch}
 .hero-role .amp{color:var(--mg);font-weight:600}
 .hero-desc{margin-top:1.1rem;color:var(--mut);font-size:.86rem;max-width:46ch;line-height:1.75}
